@@ -11,3 +11,15 @@ label{display:block;font-weight:700;margin:19px 0}input,select{display:block;pad
 .uploader{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff7ed;border:2px dashed #e5bd98;padding:18px;border-radius:18px;position:relative}.uploader img{width:110px;height:110px;object-fit:contain;background:white}.uploader>div{flex:1;min-width:160px;overflow-wrap:anywhere}.pick{display:inline-block;background:#ad0c22;color:white;padding:12px 20px;margin:0 0 8px;border-radius:12px;cursor:pointer}.uploader input{position:absolute;width:1px;height:1px;opacity:0;padding:0}.uploader:focus-within{outline:2px solid #ad0c22}
 textarea{display:block;box-sizing:border-box;width:100%;padding:12px;margin-top:7px;resize:vertical;border-radius:12px;border:1px solid #d7cec6;font:500 16px Manrope,Arial,sans-serif}
 .edit label small{font-weight:500;line-height:1.45}
+
+.ticket{gap:12px;padding-block:20px}
+.ticket-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ticket-items{margin:0;padding:4px 14px;list-style:none;background:#fff6e7;border-left:4px solid #ec9c0c;border-radius:10px;width:100%;font-size:17px;line-height:1.45;font-weight:800;overflow-wrap:anywhere}
+.ticket-items li{padding:8px 0}
+.ticket-items li+li{border-top:1px solid #eedfc4}
+.ticket .state-new{background:#ad0c22;color:white}
+.ticket .state-cook{background:#ffe7a9;color:#713800}
+.ticket .state-cancel{background:#eee;color:#4d4946}
+.ticket .name p{margin:5px 0}
+.ticket .price{font-size:16px}
+@media(max-width:740px){.ticket .name{flex:1 1 100%}.ticket-items{font-size:16px}}

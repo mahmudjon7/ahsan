@@ -1,5 +1,5 @@
 <!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ahsan | Boshqaruv</title><link rel="stylesheet" href="/static/manage.css"></head>
+<title>Ahsan | Boshqaruv</title><link rel="stylesheet" href="/static/manage.css?v=orders2"></head>
 <body>
 {% if signin %}
 <main class="login"><form class="card" method="post">{% csrf_token %}
@@ -19,12 +19,15 @@
 <form class="search"><input name="q" aria-label="Qidirish" placeholder="Qidirish…" value="{{ q }}"><button>Qidirish</button>{% if q %}<a href="./">Tozalash</a>{% endif %}</form>
 <div class="card list">
 {% for row in rows %}
-<article>
+<article{% if row.state %} class="ticket"{% endif %}>
+{% if row.state %}<div class="ticket-head"><strong>Sinov buyurtmasi #{{ row.pk }}</strong>
+<span class="badge state-{{ row.state }}">{% if row.state == 'new' %}Yangi buyurtma{% else %}{{ row.get_state_display }}{% endif %}</span></div>
+<ul class="ticket-items">{% for line in row.items.splitlines %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
 {% if section == 'taomlar' %}{% if row.upload %}<img alt="" src="{{ row.upload.url }}">{% elif row.photo %}<img alt="" src="{{ row.photo }}">{% else %}<div class="thumb" style="background-position:{{ row.x }}% {{ row.y }}%"></div>{% endif %}{% endif %}
-<div class="name"><strong>{{ row }}</strong><small>{{ row.category }}{{ row.address }}{{ row.destination }}{% if row.created %} · {{ row.created|date:"d.m.Y H:i" }}{% endif %}</small>
-{% if row.phone %}<p>{{ row.customer }} · <a href="tel:{{ row.phone }}">{{ row.phone }}</a></p>{% endif %}{% if row.items %}<details><summary>Tarkibi</summary>{{ row.items|linebreaksbr }}</details>{% endif %}</div>
-<div class="price">{% if row.amount %}{{ row.amount }} so‘m{% else %}{{ row.get_position_display }}{% endif %}</div>
-{% if row.state %}<span class="badge">{{ row.get_state_display }}</span>{% elif row.active %}<span class="badge">Faol</span>{% else %}<span class="badge off">Yashirin</span>{% endif %}
+<div class="name">{% if not row.state %}<strong>{{ row }}</strong>{% endif %}<small>{{ row.category }}{{ row.address }}{{ row.destination }}{% if row.created %} · {{ row.created|date:"d.m.Y H:i" }}{% endif %}</small>
+{% if row.phone %}<p>{{ row.customer }} · <a href="tel:{{ row.phone }}">{{ row.phone }}</a></p>{% endif %}</div>
+<div class="price">{% if row.state %}Jami · {% endif %}{% if row.amount %}{{ row.amount }} so‘m{% else %}{{ row.get_position_display }}{% endif %}</div>
+{% if not row.state %}{% if row.active %}<span class="badge">Faol</span>{% else %}<span class="badge off">Yashirin</span>{% endif %}{% endif %}
 <div class="actions">{% if can_change %}<a href="{{ row.pk }}/change/">Tahrirlash</a>{% endif %}{% if can_delete %}<a class="danger" href="{{ row.pk }}/delete/">O‘chirish</a>{% endif %}</div>
 </article>
 {% empty %}<p class="empty">{% if q %}Hech narsa topilmadi.{% else %}Hozircha ma’lumot yo‘q.{% endif %}</p>{% endfor %}</div>

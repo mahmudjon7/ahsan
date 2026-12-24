@@ -35,6 +35,14 @@ class PanelTests(TestCase):
         Order.objects.create(low=44000,high=49000,items='Burger',destination='Jevachi')
         self.assertContains(self.client.get('/panel/buyurtmalar/'),'44 000 – 49 000')
 
+    def test_order_contents_visible(self):
+        Order.objects.create(low=58000,high=58000,items='Lavash × 1 (28000 so‘m)\nBurger × 1 (30000 so‘m)',destination='Test')
+        page=self.client.get('/panel/buyurtmalar/')
+        self.assertContains(page,'Yangi buyurtma')
+        self.assertContains(page,'<li>Lavash × 1 (28000 so‘m)</li>')
+        self.assertContains(page,'<li>Burger × 1 (30000 so‘m)</li>')
+        self.assertNotContains(page,'<details>')
+
     def test_orders(self):
         o=Order.objects.create(low=10,high=15,items='Test',destination='Test')
         self.client.post(f'/panel/buyurtmalar/{o.pk}/change/',{'state':'done'})
