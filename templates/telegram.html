@@ -11,7 +11,7 @@ else {
  const data=new FormData(document.querySelector('form'));
  data.set('initData',app.initData);
  fetch('/panel/telegram/',{method:'POST',body:data}).then(r=>r.json()).then(x=>{
- if(x.ok)location.replace('/panel/taomlar/');
+ if(x.ok)location.replace(new URLSearchParams(location.search).get('orders')==='1'?'/panel/buyurtmalar/':'/panel/taomlar/');
  else state.textContent='Ruxsat yo‘q yoki vaqt tugadi. Botdan qayta oching.'
  }).catch(()=>state.textContent='Ulanishda xatolik. Botdan qayta oching.')
 }

@@ -79,3 +79,12 @@ class BotInvite(m.Model):
     digest=m.CharField(max_length=64,unique=True)
     expires=m.DateTimeField()
     senior=m.BooleanField(default=False)
+
+class OrderAlert(m.Model):
+    order=m.ForeignKey(Order,on_delete=m.CASCADE)
+    recipient=m.PositiveBigIntegerField()
+    due=m.DateTimeField(db_index=True)
+    attempts=m.PositiveIntegerField(default=0)
+
+    class Meta:
+        unique_together=(('order','recipient'),)

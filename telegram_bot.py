@@ -93,6 +93,9 @@ def run():
                     data=json.dumps(params).encode(),headers={'Content-Type':'application/json'})
         with urlopen(req,timeout=40) as response:
             return json.load(response)['result']
+    from threading import Thread
+    from shop.alerts import worker
+    Thread(target=worker,args=(api,url),daemon=True).start()
     offset=0
     while True:
         try:

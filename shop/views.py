@@ -1,4 +1,5 @@
 import json, re
+from .alerts import enqueue
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_POST
@@ -60,6 +61,7 @@ def demo(request):
     except (TypeError,ValueError,KeyError,Product.DoesNotExist,Zone.DoesNotExist):
         return JsonResponse({'error':'Savatni tekshiring yoki sahifani yangilang.'},status=400)
     order=Order.objects.create(customer=customer.strip(),phone=phone,items='\n'.join(lines),low=low,high=high,destination=dest)
+    enqueue(order)
     request.session['demo_ids']=[order.pk]+request.session.get('demo_ids',[])[:49]
     return JsonResponse({'id':order.pk,'low':low,'high':high},status=201)
 
