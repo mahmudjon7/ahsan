@@ -1,0 +1,75 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahsan | Boshqaruv</title><link rel="stylesheet" href="/static/manage.css"></head>
+<body>
+{% if signin %}
+<main class="login"><form class="card" method="post">{% csrf_token %}
+<div class="brand">AHSAN <span>FAST FOOD</span></div><h1>Panelga kirish</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<label>Login<input name="username" autocomplete="username" required autofocus></label>
+<label>Parol<input type="password" name="password" autocomplete="current-password" required></label>
+<button class="red">Kirish</button><a href="/">Saytga qaytish</a></form></main>
+{% else %}
+<header><a class="brand" href="/panel/">AHSAN <span>FAST FOOD</span></a>{% if tg_role %}<strong>{{ tg_role }}</strong>{% else %}<a href="/" target="_blank">Saytni ko‘rish</a>{% endif %}<form method="post" action="/panel/chiqish/">{% csrf_token %}<button>Chiqish</button></form></header>
+<main class="layout"><nav><small>BOSHQARUV</small>
+{% for key,name,n in tabs %}<a href="/panel/{{ key }}/" {% if key == section %}aria-current="page"{% endif %}>{{ name }} <b>{{ n }}</b></a>{% endfor %}</nav>
+<section>
+{% for message in messages %}<p class="ok" role="status">{{ message }}</p>{% endfor %}
+{% if action == 'list' %}
+<div class="bar"><h1>{{ title }}</h1>{% if can_add %}<a class="red" href="add/">+ {{ label }} qo‘shish</a>{% endif %}</div>
+<form class="search"><input name="q" aria-label="Qidirish" placeholder="Qidirish…" value="{{ q }}"><button>Qidirish</button>{% if q %}<a href="./">Tozalash</a>{% endif %}</form>
+<div class="card list">
+{% for row in rows %}
+<article>
+{% if section == 'taomlar' %}{% if row.upload %}<img alt="" src="{{ row.upload.url }}">{% elif row.photo %}<img alt="" src="{{ row.photo }}">{% else %}<div class="thumb" style="background-position:{{ row.x }}% {{ row.y }}%"></div>{% endif %}{% endif %}
+<div class="name"><strong>{{ row }}</strong><small>{{ row.category }}{{ row.address }}{{ row.destination }}{% if row.created %} · {{ row.created|date:"d.m.Y H:i" }}{% endif %}</small>
+{% if row.phone %}<p>{{ row.customer }} · <a href="tel:{{ row.phone }}">{{ row.phone }}</a></p>{% endif %}{% if row.items %}<details><summary>Tarkibi</summary>{{ row.items|linebreaksbr }}</details>{% endif %}</div>
+<div class="price">{% if row.amount %}{{ row.amount }} so‘m{% else %}{{ row.get_position_display }}{% endif %}</div>
+{% if row.state %}<span class="badge">{{ row.get_state_display }}</span>{% elif row.active %}<span class="badge">Faol</span>{% else %}<span class="badge off">Yashirin</span>{% endif %}
+<div class="actions">{% if can_change %}<a href="{{ row.pk }}/change/">Tahrirlash</a>{% endif %}{% if can_delete %}<a class="danger" href="{{ row.pk }}/delete/">O‘chirish</a>{% endif %}</div>
+</article>
+{% empty %}<p class="empty">{% if q %}Hech narsa topilmadi.{% else %}Hozircha ma’lumot yo‘q.{% endif %}</p>{% endfor %}</div>
+{% else %}
+<a class="back" href="/panel/{{ section }}/">{{ title }} / Ro‘yxatga qaytish</a>
+<form method="post" enctype="multipart/form-data" class="card edit">{% csrf_token %}
+{% if action == 'delete' %}<h1>O‘chirilsinmi?</h1><p>«{{ obj }}» butunlay o‘chiriladi.</p><input type="hidden" name="confirm" value="yes">
+{% else %}<h1>{{ label }} {% if obj %}tahrirlash{% else %}qo‘shish{% endif %}</h1>
+{% if obj.phone %}<p>{{ obj.customer }} · <a href="tel:{{ obj.phone }}">{{ obj.phone }}</a></p>{% endif %}{% if obj.items %}<p>{{ obj.items|linebreaksbr }}</p>{% endif %}
+{% if form.high %}<p>Narx bitta bo‘lsa, ikkala maydonga bir xil summa yozing.{% if section == 'hududlar' %} Bepul bo‘lsa, ikkala maydonga 0 yozing.{% endif %}</p>{% endif %}
+{{ form.non_field_errors }}
+<datalist id="categories">{% for cat in categories %}<option value="{{ cat }}">{% endfor %}</datalist>
+{% for field in form %}
+{% if field.name == 'upload' %}
+<div class="uploader">
+<img id="preview" alt="Taom rasmi" {% if obj.upload %}src="{{ obj.upload.url }}"{% else %}hidden{% endif %}>
+<div><label class="pick" for="id_upload">Rasm tanlash</label>{{ field }}
+<small id="filename">JPG, PNG yoki WebP · 10 MB gacha</small>
+<small>Yuklangan rasm tayyor rasm va havola o‘rnida ko‘rinadi.</small>
+{{ field.errors }}</div></div>
+{% elif field.name == 'remove_image' and not obj.upload %}
+{% else %}<label>{{ field.label }} {{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</label>{% endif %}{% endfor %}
+{% if form.upload %}<script>
+const input=document.querySelector('#id_upload'),preview=document.querySelector('#preview'),note=document.querySelector('#filename'),remove=document.querySelector('#id_remove_image');
+const old=preview.getAttribute('src');let url;
+function display(){
+ if(url)URL.revokeObjectURL(url);
+ const file=input.files[0];
+ if(file){
+   if(remove)remove.checked=false;
+   url=URL.createObjectURL(file);preview.src=url;preview.hidden=false;
+   note.textContent=file.name;
+   input.setCustomValidity(file.size>10485760?'Rasm hajmi 10 MB dan oshmasin.':'');
+ }else{
+   input.setCustomValidity('');
+   if(old)preview.src=old;
+   preview.hidden=!old||!!remove?.checked;
+   note.textContent='JPG, PNG yoki WebP · 10 MB gacha';
+ }
+}
+input.onchange=display;
+if(remove)remove.onchange=()=>{input.value='';display()};
+preview.onerror=()=>{note.textContent='Rasm ochilmadi. Boshqa fayl tanlang.'};
+</script>{% endif %}
+{% endif %}
+<div class="actions"><button class="red">{% if action == 'delete' %}Ha, o‘chirish{% else %}Saqlash{% endif %}</button><a href="/panel/{{ section }}/">Bekor qilish</a></div></form>
+{% endif %}
+</section></main>{% endif %}</body></html>

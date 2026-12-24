@@ -1,0 +1,66 @@
+body{background:#fff8e9}
+header{background:#aa081c;color:white;border-color:#ffffff24;height:74px}
+.logo,.logo svg,.call svg,nav a:hover{color:var(--gold)}
+header button.gold{background:var(--gold);color:#2c1507}
+.stage{height:clamp(570px,48vw,810px);min-height:0;display:block;position:relative;padding:0;isolation:isolate;text-align:left;background:#aa081c;touch-action:pan-y;transition:background-color .45s}
+.stage.charcoal{background:#171211}
+.stage:after{inset:0;height:auto;background:radial-gradient(ellipse at center,#ff6d282e,transparent 68%);z-index:-1}
+.poster{font:400 min(26vw,440px)/1 Anton;letter-spacing:-.035em;position:absolute;left:50%;top:1%;transform:translateX(-50%) scaleX(1.12);color:#ffedc6;animation:posterIn .8s both;user-select:none}
+.floating{width:clamp(380px,38vw,650px);position:absolute;left:50%;top:49%;translate:-50% -50%;animation:serve .65s cubic-bezier(.2,.8,.3,1.1) both;filter:drop-shadow(0 25px 16px #33000660);pointer-events:none}
+.floating>div{animation:bob 5s ease-in-out infinite}
+.stage img,.cut{width:100%;display:block;aspect-ratio:1;object-fit:contain}
+.cut{background:url(/static/food.png) no-repeat;background-size:300% 300%;mask-image:radial-gradient(ellipse,black 56%,transparent 71%);clip-path:inset(2%)}
+.motto,.purchase{position:absolute;bottom:12%;z-index:1}
+.motto{left:var(--pad)}.motto h1{font-size:clamp(42px,4.15vw,74px);margin:0 0 23px;line-height:1.03;transform:rotate(-5deg)}
+.motto span{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700}
+.purchase{right:var(--pad);width:23%;text-align:right}
+.purchase>div{animation:slideIn .45s both}
+.purchase h2{font-size:clamp(25px,2.6vw,48px);line-height:1.12;overflow-wrap:anywhere}
+.purchase strong{display:block;font-size:clamp(17px,1.55vw,29px);margin:8px 0 18px;color:#ffe9c7}
+.purchase button{margin-left:auto;font-weight:800;box-shadow:0 4px #de8a04;transition:transform .2s}
+.purchase button:hover{transform:translateY(-3px)}
+.picker{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;gap:12px}
+.picker button{width:clamp(56px,4.8vw,82px);height:clamp(56px,4.8vw,82px);border-radius:50%;border:2px solid #ffffff50;padding:4px;background:#24130f;transition:.3s}
+.picker button[aria-pressed=true]{border-color:#ffcf25;transform:translateY(-6px);box-shadow:0 4px 15px #36040a66}
+.picker button:hover{scale:1.1}
+#menu{scroll-margin-top:74px}.cats{top:74px;background:#fff8e9}
+article{animation:slideIn .42s both}article:nth-child(2n){animation-delay:60ms}article:nth-child(3n){animation-delay:110ms}
+article .food{transition:scale .35s}article:hover .food{scale:1.035}
+header .gold b{display:inline-block;animation:pop .46s}
+.dock{animation:dockIn .35s both}
+dialog[open]{animation:slideIn .3s both}
+button:active{scale:.95}
+@keyframes serve{from{opacity:0;transform:translateY(-50px) rotate(-18deg) scale(.78)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-11px) rotate(2deg)}}
+@keyframes posterIn{from{opacity:0;letter-spacing:.06em}}
+@keyframes slideIn{from{transform:translateY(18px);opacity:0}}
+@keyframes pop{50%{transform:scale(1.75) rotate(8deg)}}
+@keyframes dockIn{from{bottom:-80px}}
+@media(max-width:1000px){.stage{height:545px}.motto,.purchase{bottom:9%}.purchase{width:26%}.purchase button{padding:13px;font-size:14px}.floating{width:40vw;top:46%}.poster{font-size:28vw}.motto h1{font-size:4.5vw}}
+@media(max-width:760px){
+header{height:65px}.stage{height:auto;display:flex;flex-direction:column;align-items:center;padding:0 0 26px}.poster{font-size:29vw;top:4%}
+.floating{position:relative;left:auto;top:auto;width:min(72vw,370px);translate:none;margin:16vw auto 0}
+.motto{position:static;order:3;margin-top:17px}.motto h1{display:none}.motto span{font-size:14px}
+.picker{position:static;transform:none;gap:10px;margin:4px 0 16px}.picker button{width:50px;height:50px}
+.purchase{position:static;order:2;text-align:center;width:100%}.purchase h2{font-size:32px}.purchase strong{margin:5px 0 12px}.purchase button{margin:auto;padding:14px 24px;font-size:16px}
+#menu{scroll-margin-top:65px}.cats{top:65px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.quick{display:none}
+@media(max-width:1050px){.quick{display:block;font-size:15px;margin-right:auto}.logo{margin-right:0}}
+@media(max-width:760px){.quick{font-size:14px}.floating{margin-top:20vw}.poster{top:3%}.motto h1{display:block;font:800 14px Manrope;transform:none;text-shadow:none;margin:0;text-transform:none}.motto h1:after{content:" · ";margin:0 5px}.motto{display:flex;align-items:center}.motto span{font-size:13px}.motto svg{display:none}}
+@media(max-width:355px){header .call{display:none}}
+.charcoal .floating{mask-image:radial-gradient(ellipse,black 54%,transparent 73%)}
+@media(max-width:430px){header .call{display:none}}
+@media(max-width:380px){header{gap:8px;padding-inline:10px}header button.gold{font-size:0;gap:3px;padding:10px}header button.gold b{font-size:14px}.logo small{white-space:nowrap}.logo svg{width:27px}.quick{font-size:13px}.motto{flex-wrap:wrap;justify-content:center}.copy,.rates,.mapBox,.contactGrid{min-width:0}}
+article{position:relative}
+.sale{position:absolute;top:13px;left:13px;z-index:1;display:inline-block;transform:rotate(-6deg);padding:6px 13px;border-radius:12px;background:#ffd332;color:#8f0811;font:22px Anton;box-shadow:0 3px 10px #22000040}
+.floating .sale{top:12%;left:7%;font-size:clamp(26px,3.6vw,55px);border:3px solid #fff5ce;border-radius:22px}
+article del,.purchase del{display:block;font:600 14px Manrope;opacity:.72;margin-bottom:3px}
+@media(max-width:500px){article .sale{font-size:17px;top:9px;left:9px;padding:4px 9px}}
+.customer{background:#f5ecde;border-radius:16px;padding:15px;margin-top:16px}.customer p{font-size:15px;margin:0}.customer label{font-weight:700;margin:12px 0 0}.customer input{width:100%;font:400 16px Manrope,Arial;padding:11px 12px;margin-top:5px;border:1px solid #d6c9b9;border-radius:10px}.customer input:focus{outline:2px solid var(--red)}dialog [role=alert]{color:#ac0921;font-weight:700}
+.cartDock{display:flex;background:#b10a20;color:white;border-radius:28px;align-items:center;padding:4px;width:min(96%,500px)}
+.cartDock .gold{flex:1;background:transparent;color:white;padding:12px 6px;font-size:15px}.cartDock .undo{background:#fff5d9;color:#931024;font-size:14px;white-space:nowrap;padding:12px}
+dialog .remove,dialog .row .remove{background:none;color:#ad0c22;padding:10px 0;font-size:14px;text-decoration:underline}
+.pending{border-top:1px solid #dfd3c6;margin-top:16px;padding-top:8px}.pending button,.emptyAsk button{display:inline-flex;margin:4px}

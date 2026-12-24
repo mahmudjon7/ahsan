@@ -1,0 +1,45 @@
+article .look{display:block;background:none;padding:0;text-align:left;font:inherit;letter-spacing:inherit;overflow-wrap:anywhere;max-width:100%}
+.heroLook{position:absolute;content:"";inset:0;z-index:2;background:transparent;border-radius:inherit;cursor:zoom-in}
+article .look:focus-visible:after{outline:3px solid #c51225;outline-offset:-4px}
+article .qty{position:relative;z-index:3}
+.heroLook{pointer-events:auto;width:100%;height:100%;border-radius:50%}
+body:has(dialog[open]){overflow:hidden}
+dialog.detail{padding:0;max-width:96vw;width:470px;max-height:94dvh;overflow:auto;border-radius:28px;background:#fffaf0;overscroll-behavior:contain}
+.detail::backdrop{background:#170a09ba;backdrop-filter:blur(7px)}
+.dishPhoto{position:relative;background:radial-gradient(ellipse,#402820,#160f0d 74%);display:grid;place-items:center;overflow:hidden}
+.dishPhoto .food{width:min(100%,43dvh);margin:0;animation:dishIn .38s ease-out}
+.dishPhoto img.food{width:100%;height:min(43dvh,470px);object-fit:contain;border-radius:0}
+.dishPhoto .dismiss{position:absolute;right:14px;top:14px;padding:10px;background:#fffaf0;color:#281510}
+.dishPhoto .sale{top:18px;left:19px;font-size:26px}
+.dishBody{padding:22px 24px 12px}
+.dishBody>small{margin:0 0 9px;color:#b10a20;font-weight:800;text-transform:uppercase;letter-spacing:1.4px}
+.dishBody h2{font-size:clamp(29px,6vw,39px);line-height:1.13;overflow-wrap:anywhere}
+.dishPrice{display:flex;align-items:center;gap:12px;color:#b10a20;font-size:22px;font-weight:800;margin:10px 0 18px;flex-wrap:wrap}
+.dishPrice del{font-size:15px;color:#75665f}
+.choose,.stepper,.dishActions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.choose{border-top:1px solid #eadfd6;padding-top:14px}
+.stepper{border-radius:36px;background:#f1e8dc;padding:3px;gap:14px}
+.stepper button{width:40px;height:40px;padding:0;background:white}
+.dishActions{position:sticky;bottom:0;padding:12px 20px max(20px,env(safe-area-inset-bottom));background:#fffaf0;z-index:3}
+.dishActions button{font-size:15px;min-height:60px;padding:10px 14px;border-radius:18px;line-height:1.3}
+.dishActions .buy{flex:1;background:#bd1022;color:white;flex-direction:column;gap:2px}
+.buy span{font-size:14px;color:#ffde75}
+@keyframes dishIn{from{opacity:0;transform:scale(.92)}}
+@media(max-width:600px){dialog.detail{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0}.dishBody{padding:17px 18px 8px}.dishActions{padding-inline:14px}.dishActions button{font-size:14px;padding-inline:10px}.dishActions button:first-child{max-width:42%}}
+article{cursor:pointer;min-width:0}
+article .dishOpen{display:block;position:relative;flex:1;width:100%;min-width:0;background:none;padding:0;border-radius:0;text-align:left;cursor:pointer;touch-action:manipulation;color:inherit}
+article .dishOpen:hover{filter:none}
+article .dishOpen:active{scale:1}
+article .dishOpen .food{display:block;max-width:none}
+article .dishTitle{display:block;overflow-wrap:anywhere;font-size:clamp(17px,1.6vw,22px);font-weight:800;line-height:1.24;letter-spacing:-.4px;margin:6px 0 18px}
+article .qty{cursor:default}
+article .sale{pointer-events:none}
+.ingredients{margin-bottom:15px;overflow-wrap:anywhere}
+.ingredients p{margin:5px 0 0;white-space:pre-line;color:#594539;font-size:16px;line-height:1.5}
+dialog.detail{max-height:94vh;max-height:94dvh;overscroll-behavior:contain}
+.dishBody,.sheet,.dishPhoto{min-width:0}
+.dishPhoto .food{max-width:100%}
+.dishActions{box-shadow:0 -5px 18px #24130f0b}
+@media(max-width:760px){article .row{align-items:stretch;flex-direction:column;gap:10px}article strong{display:block;overflow-wrap:anywhere}.grid article .qty button{min-height:44px}.dishPhoto .food{width:min(100%,38dvh)}.dishPhoto img.food{width:100%;height:min(38dvh,400px)}}
+@media(max-width:355px){article .qty{gap:3px}article .qty button{padding:7px}.dishActions button{padding-inline:7px}.dishActions .buy{min-width:0}.dishActions{gap:7px;padding-inline:10px}}
+@media(max-height:500px){.dishPhoto .food{width:42dvh}.dishBody{padding:12px 16px}.dishActions{padding-block:8px}.dishActions button{min-height:46px}}

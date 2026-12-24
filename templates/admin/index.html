@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<section class="welcome"><small>AHSAN FAST FOOD</small><h1>Restoran boshqaruvi</h1><a href="/">Saytni ochish</a></section>
+{% for app in app_list %}
+<h2 class="group">{{ app.name }}</h2>
+<section class="tiles">
+{% for model in app.models %}
+<div class="tile">
+<div class="symbol"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+{% if model.object_name == 'Branch' %}<path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/>
+{% elif model.object_name == 'Product' %}<path d="M2 10a10 8 0 0 1 20 0zM2 14l6-1 5 2 9-2M2 18h20q0 4-4 4H6q-4 0-4-4"/>
+{% elif model.object_name == 'Zone' %}<path d="M2 17V5h13v12H8m7-9h4l3 5v4h-2"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/>
+{% elif model.object_name == 'Order' %}<path d="M5 2h14v20l-4-2-3 2-3-2-4 2zM9 8h6m-6 5h4"/>
+{% else %}<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>{% endif %}</svg></div>
+<h3><a href="{{ model.admin_url }}">{{ model.name }}</a></h3>
+<div class="tools"><a href="{{ model.admin_url }}">Boshqarish</a>{% if model.add_url %}<a class="create" href="{{ model.add_url }}">+ Qo‘shish</a>{% endif %}</div>
+</div>
+{% endfor %}</section>
+{% endfor %}
+{% endblock %}
