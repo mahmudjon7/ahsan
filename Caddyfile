@@ -1,0 +1,15 @@
+{$SITE} {
+    encode gzip
+    handle /static/* {
+        root * /
+        file_server
+    }
+    handle /media/* {
+        header X-Content-Type-Options nosniff
+        root * /
+        file_server
+    }
+    handle {
+        reverse_proxy web:8000
+    }
+}

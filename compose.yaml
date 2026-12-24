@@ -1,0 +1,56 @@
+name: ahsan
+x-app: &app
+  image: ahsan-app:local
+  build: .
+  environment:
+    DEBUG: "0"
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
+    HOSTS: ${HOSTS:-localhost,127.0.0.1}
+    HTTPS_ONLY: "${HTTPS_ONLY:-0}"
+    CONTAINER_MODE: "1"
+    TELEGRAM_OWNER_ID: "${TELEGRAM_OWNER_ID:-0}"
+    TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
+    MINI_APP_URL: "${MINI_APP_URL:-}"
+  volumes:
+    - db:/db
+    - media:/media
+    - static:/static
+  restart: unless-stopped
+services:
+  web:
+    <<: *app
+    command: ["sh","-ec","python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2"]
+    healthcheck:
+      test: ["CMD","python","-c","import os,urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/api/menu/',headers={'Host':os.environ['HOSTS'].split(',')[0]}),timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 15s
+  gateway:
+    image: caddy:2-alpine
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+      - "${HTTP_BIND:-127.0.0.1:8740}:80"
+      - "${HTTPS_BIND:-127.0.0.1:8743}:443"
+    environment:
+      SITE: "${SITE:-:80}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - static:/static:ro
+      - media:/media:ro
+      - certs:/data
+  bot:
+    <<: *app
+    profiles: [telegram]
+    command: ["python","telegram_bot.py"]
+    depends_on:
+      web:
+        condition: service_healthy
+volumes:
+  db:
+  media:
+  static:
+  certs:

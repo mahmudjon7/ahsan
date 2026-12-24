@@ -24,3 +24,10 @@ MEDIA_ROOT=BASE_DIR/'media'
 _owner_file=BASE_DIR/'owner.local'
 TELEGRAM_OWNER_ID=int(os.getenv('TELEGRAM_OWNER_ID') or (_owner_file.read_text().strip() if _owner_file.exists() else '0'))
 TELEGRAM_BOT_TOKEN=os.getenv('TELEGRAM_BOT_TOKEN','')
+
+if os.getenv("CONTAINER_MODE") == "1":
+    DATABASES["default"].update(NAME="/db/db.sqlite3", OPTIONS={"timeout": 20})
+    STATIC_ROOT = Path("/static")
+    MEDIA_ROOT = Path("/media")
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = os.getenv("HTTPS_ONLY", "1") == "1"

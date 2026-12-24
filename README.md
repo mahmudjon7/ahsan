@@ -35,3 +35,35 @@ Alohida demo bot uchun serverda TELEGRAM_BOT_TOKEN va MINI_APP_URL (https://dome
 Bot va Django bir xil bazaga ulansin. Ikkalasida TELEGRAM_OWNER_ID (egasining raqamli Telegram IDsi) va TELEGRAM_BOT_TOKEN muhit sozlamasi bir xil bo‘lsin. MINI_APP_URL qiymati https://domen/menu/ bo‘ladi. ZIP ichiga owner.local, parol, baza va token kiritilmagan. Lokal nusxada owner.local fayliga faqat raqamli ID yozish ham mumkin. Ishga tushirishdan oldin python manage.py migrate. Alohida jarayonda python telegram_bot.py. DEBUG=0 va HTTPS ishlating.
 Botdagi /start yoki /menu menyuni ochadi. /id o‘z raqamingizni ko‘rsatadi. Kalit shaxsiy chatda qabul qilinadi. Katta admin hali yo‘q bo‘lsa super admin bergan birinchi faol kalit katta adminlik beradi. Boshqa takliflar kichik admin uchun. Har bir taklif beruvchining oxirgi kalitigina 15 daqiqa davomida bir marta ishlaydi. Uni faqat kerakli odamga yuboring. Egasi Super admin paneli orqali huquqlarni bekor qiladi. Katta admin olib tashlansa keyingi yangi super admin taklifi yana katta admin uchun. Botdagi rollar Django superuser huquqini bermaydi. Botdan panel ochilganda Telegram imzosi tekshiriladi. Telegram roli bilan kirish seansi 1 soat. Huquqlar har so‘rovda qayta tekshiriladi. Setlar uchun Kombo yoki Setlar toifasidan foydalaning.
 Katta admin “Adminlarni boshqarish” orqali kichik adminlarni tasdiqdan keyin chiqarishi mumkin. Super adminni chiqarish bloklangan. Dasturchining super admin huquqi, jumladan buyurtmalardagi aloqa ma’lumotlariga kirishi, restoran egasiga oldindan tushuntirilishi va kelishilishi kerak. Egalikni topshirish uchun TELEGRAM_OWNER_ID qiymatini almashtirib, bot va Django xizmatlarini qayta ishga tushiring. Yangi egaga tegishli adminlar ro‘yxati alohida yuritiladi.
+
+## Docker Compose
+
+Docker Desktop yoki Docker Engine va Compose v2+ kerak. React fayllari assets ichida tayyor. Frontend o‘zgarsa avval npm ci va npm run build bajaring.
+
+1. .env.example nusxasini .env deb saqlang. Mavjud .env faylini almashtirmang.
+2. python -c "import secrets; print(secrets.token_urlsafe(60))" bilan kalit yarating va .env ichidagi DJANGO_SECRET_KEY ga yozing. Kalitni saqlang va GitHub’ga yuklamang.
+3. docker compose up -d --build --wait
+4. docker compose exec web python manage.py createsuperuser
+5. http://127.0.0.1:8740/menu/ va http://127.0.0.1:8740/panel/ ni oching.
+6. Test uchun docker compose exec web python manage.py test
+
+Docker alohida bo‘sh bazadan boshlaydi. Mahalliy SQLite va rasmlar avtomatik ko‘chirilmaydi. db va media volumelarini zaxiralang. docker compose down ma’lumotlarni saqlaydi. -v qo‘shilsa ular o‘chadi.
+
+### Telegram va HTTPS
+
+Domen DNS yozuvini serverga yo‘naltiring. 80 va 443 portlar Caddy uchun ochiq va bo‘sh bo‘lsin. .env ichida quyidagi misoldagi domenni o‘zingiznikiga almashtiring.
+
+    SITE=food.example.com
+    HOSTS=food.example.com
+    HTTP_BIND=0.0.0.0:80
+    HTTPS_BIND=0.0.0.0:443
+    HTTPS_ONLY=1
+    MINI_APP_URL=https://food.example.com/menu/
+
+TELEGRAM_OWNER_ID ga egasining raqamli Telegram ID sini, TELEGRAM_BOT_TOKEN ga BotFather tokenini kiriting. Tokenni hech kimga bermang. Bitta token uchun faqat bitta polling jarayoni ishlasin. BotFather menyu tugmasiga MINI_APP_URL ni qo‘ying.
+
+    docker compose --profile telegram up -d --build --wait
+    docker compose --profile telegram ps
+    docker compose logs --tail=40 bot
+
+Bot faqat telegram profili bilan yoqiladi. Buyurtmalar demo rejimida qoladi.

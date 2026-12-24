@@ -16,3 +16,4 @@ uploads/
 staticfiles/
 .vscode/
 .idea/
+!.env.example
