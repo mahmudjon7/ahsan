@@ -15,7 +15,7 @@ export default function Showcase({products,add,price,inspect}:{inspect:(p:Item)=
  return <main className={'stage '+(p.image===8?'cherry':'charcoal')} onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-start.current;if(Math.abs(dx)>55)select((index+(dx<0?1:-1)+slides.length)%slides.length)}}>
  <div className="poster" aria-hidden="true">AHSAN</div>
  <div className="floating" key={p.id}><button className="heroLook" aria-label={p.name+' · '+'rasmini ochish'} onClick={()=>inspect(p)}/><div>{art(p)}</div>{p.discount>0&&<span className="sale">−{p.discount}%</span>}</div>
- <div className="motto"><h1>Bu haqiqiy<br/><em>ta’m!</em></h1><span><Clock3 size={17}/>02:00 gacha ochiq</span></div>
+ <div className="motto"><h1>Bu haqiqiy <br/><em>ta’m!</em></h1><span><Clock3 size={17}/>02:00 gacha ochiq</span></div>
  <div className="purchase"><div key={p.id} aria-live="polite"><h2>{p.name}</h2><strong>{p.discount>0&&<del>{price(p.original,p.original)}</del>}{price(p.low,p.high)}</strong></div>
  <button className="gold" onClick={()=>add(p.id)}><ShoppingBag size={19}/>Savatga qo‘shish</button></div>
  <div className="picker">{slides.map((it,i)=><button key={it.id} aria-label={it.name} title={it.name} aria-pressed={index===i} onClick={()=>select(i)}>{art(it)}</button>)}</div>

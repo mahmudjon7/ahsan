@@ -15,7 +15,6 @@ type Menu={pending:number[],products:Product[],zones:Price[],branches:Branch[]}
 type Cart=Record<number,number>
 const fmt=(n:number)=>n.toLocaleString('en-US').replaceAll(',',' ')
 const price=(a:number,b:number)=>fmt(a)+(a===b?'':'–'+fmt(b))+' '+'so‘m'
-const startMenu=location.pathname==='/menu/'||new URLSearchParams(location.search).has('menu')||/tgWebApp(Data|Platform|Version|StartParam)=/.test(location.hash+location.search)
 function Places({list}:{list:Branch[]}){
  return <>{list.map(b=><aside key={b.id}><MapPin/><div><strong>{b.name}</strong> {b.address}</div>{b.link&&<a href={b.link} target="_blank" rel="noopener noreferrer">Xaritada ochish</a>}</aside>)}</>
 }
@@ -92,13 +91,13 @@ function App(){
   }catch{setError('Ulanish uzildi. Savatingiz saqlandi.')}finally{setBusy(false)}
  }
  return <>
- <header><a href={startMenu?"#menu":"/"} className="logo"><Hamburger/><span>AHSAN<small>FAST FOOD</small></span></a>
+ <header><a href="#root" className="logo"><Hamburger/><span>AHSAN<small>FAST FOOD</small></span></a>
  <a className="quick" href="#menu">Menyu</a><a className="quick" href="#info" aria-label={'Xarita'}><MapPin size={20}/></a><nav><a href="#menu">Menyu</a><a href="#menu" onClick={()=>setCat('Kombo')}>Kombo</a><a href="#info">Xarita va aloqa</a></nav>
 
  <a className="call" href="tel:+998931300656"><Phone size={18}/> <span>93 130 06 56</span></a>
  <button className="gold" aria-label={'Savat'+' · '+count} onClick={open}><ShoppingBag size={19}/> {'Savat'} · <b key={count}>{count}</b></button></header>
  <Places list={branches.filter(b=>b.position==='top')}/>
- {!startMenu&&<Showcase products={products} inspect={inspect} add={id=>change(id,1)} price={price}/>}
+ <Showcase products={products} inspect={inspect} add={id=>change(id,1)} price={price}/>
  <section id="menu"><h2>Menyu</h2><div className="cats">{cats.map(c=><button key={c} aria-pressed={cat===c} onClick={e=>{setCat(c);document.getElementById('menu')?.scrollIntoView();e.currentTarget.scrollIntoView({inline:'nearest',block:'nearest'})}}>{(()=>{const Icon=({Barchasi:LayoutGrid,Sendvichlar:Sandwich,Lavash:Layers,Burgerlar:Hamburger,Pitsa:Pizza,Gazaklar:Drumstick,Kombo:Package} as Record<string,typeof Pizza>)[c]||LayoutGrid;return <Icon size={19}/>})()}{c}</button>)}</div>
  <div className="grid">{products.filter(p=>cat==='Barchasi'||cat===p.category).map(p=><article key={p.id} onClick={e=>{if(!(e.target as Element).closest('button,.qty'))inspect(p)}}>
  <button type="button" className="dishOpen" aria-label={p.name+' · '+'haqida'} onClick={()=>inspect(p)}><Food p={p}/>{p.discount>0&&<span className="sale">−{p.discount}%</span>}<small>{p.category}</small><span className="dishTitle">{p.name}</span></button><div className="row"><strong>{p.discount>0&&<del>{fmt(p.original)} {'so‘m'}</del>}{price(p.low,p.high)}</strong>{controls(p)}</div></article>)}</div>
