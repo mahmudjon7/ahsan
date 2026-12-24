@@ -1,6 +1,7 @@
 **
 !requirements.txt
 !manage.py
+!backup.py
 !telegram_bot.py
 !config/
 !shop/

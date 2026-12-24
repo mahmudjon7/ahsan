@@ -27,6 +27,8 @@ TELEGRAM_BOT_TOKEN=os.getenv('TELEGRAM_BOT_TOKEN','')
 
 if os.getenv("CONTAINER_MODE") == "1":
     DATABASES["default"].update(NAME="/db/db.sqlite3", OPTIONS={"timeout": 20})
+    LIMIT_DB = "/tmp/ahsan-limits.sqlite3"
+    MIDDLEWARE.insert(1,"shop.limits.RequestLimits")
     STATIC_ROOT = Path("/static")
     MEDIA_ROOT = Path("/media")
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

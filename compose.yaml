@@ -42,6 +42,18 @@ services:
       - static:/static:ro
       - media:/media:ro
       - certs:/data
+  backup:
+    image: ahsan-app:local
+    command: ["python","backup.py"]
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    volumes:
+      - db:/db:ro
+      - media:/media:ro
+      - backups:/backups
+    network_mode: none
   bot:
     <<: *app
     profiles: [telegram]
@@ -54,3 +66,4 @@ volumes:
   media:
   static:
   certs:
+  backups:

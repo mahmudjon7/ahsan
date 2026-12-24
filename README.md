@@ -67,3 +67,9 @@ TELEGRAM_OWNER_ID ga egasining raqamli Telegram ID sini, TELEGRAM_BOT_TOKEN ga B
     docker compose logs --tail=40 bot
 
 Bot faqat telegram profili bilan yoqiladi. Buyurtmalar demo rejimida qoladi.
+
+### Lokal himoya va zaxira
+
+Caddy to‘g‘ridan-to‘g‘ri mijozga qaragan, DNS only holati uchun. Oldinda boshqa proksi bo‘lsa, mijoz IP manzilini faqat ishonchli proksidan qabul qilishni alohida sozlang. Har IP uchun 60 soniyada panel va Django loginiga jami 10, Telegram kirishiga 60, demo buyurtmaga 20 POST urinish mumkin. Limit oshsa HTTP 429 qaytadi.
+
+backup har ishga tushganda va keyin har 24 soatda SQLite va media nusxasini backups volume ichida saqlaydi. Oxirgi 7 sana saqlanadi. docker compose logs backup orqali natijani tekshiring. Bu o‘sha diskdagi nusxa. Serverdan tashqarida ham himoyalangan nusxa saqlang. Tiklashdan oldin web, bot va backup xizmatlarini to‘xtating.
