@@ -24,7 +24,11 @@ class BotTests(TestCase):
         self.msg(103,issue(102)[0])
         self.assertEqual(role(103),'Kichik admin')
         self.assertNotIn('Adminlik berish',str(self.msg(103)))
-        self.assertIn('Lavash',self.msg(103,cb='sets')['text'])
+        for callback in ('','sets'):
+            menu=str(self.msg(103,cb=callback))
+            self.assertIn('Menyuni ochish',menu)
+            self.assertNotIn('Setlarni',menu)
+            self.assertIn('Admin panelni ochish',menu)
         self.assertIn('ruxsat',self.msg(103,cb='invite')['text'])
         self.assertIn('ruxsat',self.msg(103,cb='remove:102')['text'])
         self.assertEqual(role(103),'Kichik admin')

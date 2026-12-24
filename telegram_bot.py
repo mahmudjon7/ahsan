@@ -7,7 +7,6 @@ from urllib.request import Request, urlopen
 
 def reply(message,url,callback=''):
     from shop.team import role,manager,issue,accept,revoke,team,check_removal
-    from shop.models import Product
     chat=message.get('chat',{})
     sender=message.get('from',{})
     uid=sender.get('id')
@@ -25,11 +24,8 @@ def reply(message,url,callback=''):
             level='katta admin' if senior else 'kichik admin'
             text=f'Bir martalik kalit · {level}\n\n{code}\n\n15 daqiqa amal qiladi. Ishonchli odamga faqat kalitni yuboring. U kalitni botga shaxsiy chatda yuborsin. Yangi kalit avvalgisini bekor qiladi.'
             extra=[[{'text':'Kalitni nusxalash','copy_text':{'text':code}}]]
-        elif callback=='sets' and title:
-            items=Product.objects.filter(active=True).order_by('name')
-            lines=[f'• {p.name} — {p.effective_price:,} so‘m'.replace(',',' ') for p in items
-                   if p.category.strip().casefold() in ('kombo','combo','set','setlar','kombolar') or 'set' in p.name.casefold().split()]
-            text='🍱 Setlar va kombolar\n'+('\n'.join(lines)[:3500] or 'Hozircha faol set yo‘q.')
+        elif callback=='sets':
+            text='Setlar «Menyuni ochish» tugmasi orqali mavjud.'
         elif callback=='team' and manager(uid):
             t=team()
             ids=[i for i in [t.owner,t.senior,*t.juniors] if i and i!=uid]
@@ -63,8 +59,7 @@ def reply(message,url,callback=''):
     rows=[[{'text':'🍔 Menyuni ochish','web_app':{'url':url}}]]
     if title:
         text+='\n\n'+title
-        rows.extend([[{'text':'⚙️ Admin panelni ochish','web_app':{'url':urlsplit(url)._replace(path='/panel/telegram/',query='',fragment='').geturl()}}],
-                     [{'text':'🍱 Setlarni ko‘rish','callback_data':'sets'}]])
+        rows.append([{'text':'⚙️ Admin panelni ochish','web_app':{'url':urlsplit(url)._replace(path='/panel/telegram/',query='',fragment='').geturl()}}])
         if manager(uid):
             rows.append([{'text':'🔑 Adminlik berish','callback_data':'invite'}])
             if callback=='invite':
