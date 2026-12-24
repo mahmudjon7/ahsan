@@ -40,7 +40,12 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - static:/static:ro
-      - media:/media:ro
+      - type: volume
+        source: media
+        target: /media
+        read_only: true
+        volume:
+          nocopy: true
       - certs:/data
   backup:
     image: ahsan-app:local
@@ -51,7 +56,12 @@ services:
         condition: service_healthy
     volumes:
       - db:/db:ro
-      - media:/media:ro
+      - type: volume
+        source: media
+        target: /media
+        read_only: true
+        volume:
+          nocopy: true
       - backups:/backups
     network_mode: none
   bot:
@@ -67,3 +77,4 @@ volumes:
   static:
   certs:
   backups:
+
